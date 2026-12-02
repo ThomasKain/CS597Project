@@ -56,6 +56,9 @@
         <activity
             android:name=".BuildingBusyness"
             android:exported="false" />
+        <activity
+            android:name=".FavoriteSeatsActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

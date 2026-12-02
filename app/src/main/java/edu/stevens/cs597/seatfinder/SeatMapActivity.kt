@@ -55,6 +55,12 @@ class SeatMapActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Redraw the maps so stars update after (un)favoriting a seat on the detail page
+        floor1SeatMap?.invalidate()
+        floor2SeatMap?.invalidate()
+    }
     private fun selectFloor1() {
         floor1SeatMap?.visibility = View.VISIBLE
         floor2SeatMap?.visibility = View.GONE

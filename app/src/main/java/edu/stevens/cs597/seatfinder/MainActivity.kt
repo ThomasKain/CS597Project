@@ -16,6 +16,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+        FavoriteSeats.init(this)
 
         //button functionalities
 
@@ -41,6 +42,10 @@ class MainActivity : AppCompatActivity() {
         //Browse building and seat button
         findViewById<Button>(R.id.button_browse).setOnClickListener {
             startActivity(Intent(this, BuildingBusyness::class.java))
+        }
+
+        findViewById<Button>(R.id.button_favorites).setOnClickListener {
+            startActivity(Intent(this, FavoriteSeatsActivity::class.java))
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

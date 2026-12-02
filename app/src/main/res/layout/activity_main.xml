@@ -46,6 +46,11 @@
             android:layout_height="wrap_content"
             android:text="@string/browse_buildings_and_seats" />
 
+        <Button
+            android:id="@+id/button_favorites"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/my_favorite_seats" />
 
     </LinearLayout>
 </FrameLayout>
