@@ -23,7 +23,8 @@ class MainActivity : AppCompatActivity() {
         //Information button
         val popupText = HtmlCompat.fromHtml(
             "<b>Find a Seat:</b> lets you search for open study spots by group size and noise level.<br><br>"
-                    + "<b>Browse:</b> lets you look at each building and its floors. You can also favorite seats to be notified about when they are available.",
+                    + "<b>Browse Buildings and Seats:</b> lets you look at each building and its floors. You can also favorite seats to be notified about when they are available.<br><br>"
+                    + "<b>My Favorite Seats:</b> lets you see a list of your currently favorited seats and interact with them (remove, view).",
             HtmlCompat.FROM_HTML_MODE_LEGACY
         )
         findViewById<ImageButton>(R.id.information_button).setOnClickListener {

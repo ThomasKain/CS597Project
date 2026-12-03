@@ -45,7 +45,7 @@ class SeatDetailActivity : AppCompatActivity() {
         }
 
         //back button
-        findViewById<Button>(R.id.button_back).setOnClickListener {
+        findViewById<Button>(R.id.button_back_busyness).setOnClickListener {
             finish()
         }
 
