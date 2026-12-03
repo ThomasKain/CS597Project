@@ -1,19 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="8dp"
     tools:context=".FindSeatDirectionalMap">
-    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <edu.stevens.cs597.seatfinder.StepProgressView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
-        app:currentStep="4" />
 
     <Button
         android:layout_gravity="start"
@@ -23,6 +18,13 @@
         android:text="@string/back"
         android:backgroundTint="#636363"
         />
+
+    <edu.stevens.cs597.seatfinder.StepProgressView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        app:currentStep="4" />
+
 
     <View
         android:layout_width="match_parent"
