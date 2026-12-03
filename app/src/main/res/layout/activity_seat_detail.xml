@@ -5,19 +5,35 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginStart="10dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="15dp"
     tools:context=".SeatDetailActivity">
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="24dp">
-
+            >
+            <Button
+                android:id="@+id/button_back_busyness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start"
+                android:text="@string/back"
+                android:backgroundTint="#636363"
+                />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginVertical="8dp"
+                android:background="#bababa" />
             <TextView
                 android:id="@+id/text_seat_title"
                 android:layout_width="wrap_content"
@@ -54,17 +70,13 @@
 
             <Button
                 android:id="@+id/button_notify"
-                android:layout_width="match_parent"
+                android:layout_width="360dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
+                android:textSize="18sp"
+                android:backgroundTint="#35063e"
                 android:text="@string/get_notified_when_this_spot_opens_up" />
 
-            <Button
-                android:id="@+id/button_back"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/back" />
 
         </LinearLayout>
     </ScrollView>
