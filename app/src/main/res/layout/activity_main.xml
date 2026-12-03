@@ -29,21 +29,28 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/find_your_own_seat"
+            android:textSize="25sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginBottom="20sp"
             app:layout_constraintTop_toTopOf="parent" />
 
         <Button
             android:id="@+id/button_find_seat"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:textSize="15sp"
+            android:backgroundTint="#35063e"
             android:text="@string/find_a_seat" />
 
         <Button
             android:id="@+id/button_browse"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textSize="15sp"
+            android:backgroundTint="#35063e"
             android:text="@string/browse_buildings_and_seats" />
 
         <Button

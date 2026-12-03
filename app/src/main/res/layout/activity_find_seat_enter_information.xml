@@ -5,8 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center_horizontal"
-    tools:context=".FindSeatEnterInformationActivity"
+    android:gravity="start"
+    android:layout_marginStart="10dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="15dp"
+    tools:context=".FindSeatEnterInformationActivity">
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <edu.stevens.cs597.seatfinder.StepProgressView
@@ -15,51 +18,72 @@
         android:padding="16dp"
         app:currentStep="1" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/enter_information"
-        />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:labelFor="@+id/spinner_seat_count"
-        android:text="@string/number_of_seats" />
-
-    <Spinner
-        android:id="@id/spinner_seat_count"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:entries="@array/seat_count_options"
-        android:spinnerMode="dropdown" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:labelFor="@+id/spinner_noise_level"
-        android:text="@string/maximum_noise_level_1_quiet_5_loud" />
-
-    <Spinner
-        android:id="@id/spinner_noise_level"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:entries="@array/noise_level_options"
-        android:spinnerMode="dropdown" />
-
     <Button
-        android:id="@+id/button_submit_seat_reqs"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/submit" />
-
-    <Button
+        android:layout_gravity="start"
         android:id="@+id/button_back"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/back" />
+        android:text="@string/back"
+        android:backgroundTint="#636363"
+        />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginVertical="8dp"
+        android:background="#bababa"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:text="@string/enter_information"
+            android:textStyle="bold"
+            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
+            android:textSize="15sp"
+            android:labelFor="@+id/spinner_seat_count"
+            android:text="@string/number_of_seats" />
+
+        <Spinner
+            android:id="@id/spinner_seat_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:textSize="15sp"
+            android:entries="@array/seat_count_options"
+            android:spinnerMode="dropdown" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="15sp"
+            android:labelFor="@+id/spinner_noise_level"
+            android:text="@string/maximum_noise_level_1_quiet_5_loud" />
+
+        <Spinner
+            android:id="@id/spinner_noise_level"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:entries="@array/noise_level_options"
+            android:spinnerMode="dropdown" />
+
+        <Button
+            android:id="@+id/button_submit_seat_reqs"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="18dp"
+            android:textSize="12sp"
+            android:text="@string/submit" />
+    </LinearLayout>
 
 </LinearLayout>

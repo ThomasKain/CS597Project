@@ -6,13 +6,30 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
+    android:gravity="start"
+    android:layout_marginStart="10dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="15dp"
     tools:context=".BrowseBuildings">
-
+  <Button
+      android:id="@+id/button_back"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/back"
+      android:backgroundTint="#636363"
+      />
+  <View
+      android:layout_width="match_parent"
+      android:layout_height="2dp"
+      android:layout_marginVertical="8dp"
+      android:background="#bababa" />
   <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="@string/select_a_building"
+      android:layout_marginTop="10dp"
+      android:layout_marginBottom="18dp"
+      android:textSize="20sp"
       app:layout_constraintBottom_toBottomOf="parent"
       app:layout_constraintEnd_toEndOf="parent"
       app:layout_constraintStart_toStartOf="parent"
@@ -20,22 +37,24 @@
 
   <Button
       android:id="@+id/button_browse_gateway_north"
-      android:layout_width="wrap_content"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      android:layout_marginTop="10dp"
+      android:textSize="18sp"
+      android:layout_marginEnd="150dp"
+      android:backgroundTint="#35063e"
       android:text="@string/gateway_north" />
 
   <Button
       android:id="@+id/button_browse_gateway_south"
-      android:layout_width="wrap_content"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      android:layout_marginTop="10dp"
+      android:layout_marginBottom="18dp"
+      android:textSize="18sp"
+      android:layout_marginEnd="150dp"
+      android:backgroundTint="#35063e"
       android:text="@string/gateway_south" />
-
-  <Button
-      android:id="@+id/button_back"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:text="@string/back" />
-
 
 
 

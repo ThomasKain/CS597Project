@@ -5,8 +5,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center_horizontal"
-    tools:context=".FindSeatBuildingSelection"
+    android:gravity="center"
+    android:layout_marginStart="10dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="15dp"
+    android:layout_marginBottom="10dp"
+    tools:context=".FindSeatBuildingSelection">
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <edu.stevens.cs597.seatfinder.StepProgressView
@@ -15,29 +19,55 @@
         android:padding="16dp"
         app:currentStep="2" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/select_buildings_to_find_seats_within"
-        />
-
     <Button
-        android:id="@+id/button_select_buildings"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/select_buildings"
-        android:textAllCaps="false" />
-
-    <Button
-        android:id="@+id/button_submit_buildings"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/submit" />
-
-    <Button
+        android:layout_gravity="start"
         android:id="@+id/button_back"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/back" />
+        android:text="@string/back"
+        android:backgroundTint="#636363"
+        />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginVertical="8dp"
+        android:background="#bababa"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_gravity="start">
 
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="18dp"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:text="@string/select_buildings_to_find_seats_within"
+                />
+
+            <Button
+                android:id="@+id/button_select_buildings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/select_buildings"
+                android:textAllCaps="false"
+                android:layout_marginTop="10dp"
+                android:layout_gravity="center"
+                android:backgroundTint="#35063e"
+                android:textSize="15sp"/>
+
+            <Button
+                android:id="@+id/button_submit_buildings"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="18dp"
+                android:textSize="12sp"
+                android:layout_gravity="center"
+                android:text="@string/submit" />
+    </LinearLayout>
 </LinearLayout>

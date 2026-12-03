@@ -6,8 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="8dp"
-    android:gravity="center_horizontal"
-    tools:context=".FindSeatDirectionalMap"
+    tools:context=".FindSeatDirectionalMap">
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <edu.stevens.cs597.seatfinder.StepProgressView
@@ -16,6 +15,19 @@
         android:padding="16dp"
         app:currentStep="5" />
 
+    <Button
+        android:layout_gravity="start"
+        android:id="@+id/button_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/back"
+        android:backgroundTint="#636363"
+        />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginVertical="8dp"
+        android:background="#bababa"/>
     <TextView
         android:id="@+id/map_title"
         android:layout_width="match_parent"
@@ -37,11 +49,5 @@
         android:scaleType="fitCenter"
         android:contentDescription="@string/directions_map" />
 
-    <Button
-        android:id="@+id/button_back"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:text="@string/back" />
 
 </LinearLayout>
