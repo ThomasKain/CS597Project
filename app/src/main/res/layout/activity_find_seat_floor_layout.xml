@@ -6,7 +6,14 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="8dp"
-    tools:context=".FindSeatDirectionalMap">
+    tools:context=".FindSeatDirectionalMap"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <edu.stevens.cs597.seatfinder.StepProgressView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        app:currentStep="4" />
 
     <TextView
         android:id="@+id/map_title"
