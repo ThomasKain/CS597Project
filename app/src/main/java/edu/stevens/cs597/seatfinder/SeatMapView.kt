@@ -12,6 +12,8 @@ import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources
+import android.graphics.Color
+import android.graphics.Paint
 
 class SeatMapView : View {
     companion object {
@@ -34,6 +36,16 @@ class SeatMapView : View {
     private var offsetY: Float = 0F
     private var scale: Float = 1F
 
+    private val starOutlinePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE
+        style = Paint.Style.STROKE
+        textAlign = Paint.Align.CENTER
+    }
+    private val starFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#FFC107")
+        style = Paint.Style.FILL
+        textAlign = Paint.Align.CENTER
+    }
     private lateinit var gestureDetector: GestureDetector
     private lateinit var scaleGestureDetector: ScaleGestureDetector
 
@@ -50,6 +62,7 @@ class SeatMapView : View {
     }
 
     private fun init() {
+        if (!isInEditMode) FavoriteSeats.init(context)
         gestureDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent): Boolean {
                 return true
@@ -120,6 +133,27 @@ class SeatMapView : View {
             it.setBounds(left.toInt(), top.toInt(), right.toInt(), bottom.toInt())
             it.draw(canvas)
         }
+        drawFavoriteStars(canvas)
+    }
+    private fun drawFavoriteStars(canvas: Canvas) {
+        val currentFloor = floor ?: return
+        if (mapDrawable == null) return
+
+        val starSize = SEAT_ICON_SIZE * 0.6F * scale
+        starFillPaint.textSize = starSize
+        starOutlinePaint.textSize = starSize
+        starOutlinePaint.strokeWidth = starSize * 0.12F
+
+        currentFloor.seats
+            .filter { seat -> FavoriteSeats.isFavorite(currentFloor.id, seat.id) }
+            .forEach { seat ->
+                // top-right corner of the seat icon
+                val (cx, cy) = bitmapToScreen(seat.mapX + SEAT_ICON_SIZE, seat.mapY)
+                // drawText uses the baseline, so move down a bit to center the star on the corner
+                val baseline = cy + starSize * 0.35F
+                canvas.drawText("★", cx, baseline, starOutlinePaint)
+                canvas.drawText("★", cx, baseline, starFillPaint)
+            }
     }
 
     override fun onSaveInstanceState(): Parcelable {

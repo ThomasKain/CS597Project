@@ -11,6 +11,14 @@
     android:layout_marginEnd="15dp"
     android:layout_marginBottom="10dp"
     tools:context=".FindSeatBuildingSelection">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <edu.stevens.cs597.seatfinder.StepProgressView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        app:currentStep="2" />
+
     <Button
         android:layout_gravity="start"
         android:id="@+id/button_back"

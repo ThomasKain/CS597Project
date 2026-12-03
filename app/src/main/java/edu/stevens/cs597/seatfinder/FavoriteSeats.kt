@@ -1,36 +1,60 @@
 package edu.stevens.cs597.seatfinder
 
-/**
- * Remembers which seats the user wants to be notified about.
- *
- * A seat is saved as "floorId-seatId" (for example "GS_F1-4"), because seat numbers
- * repeat between buildings: both Gateway South and Gateway North have a seat "1".
- *
- * This is a global object (like SeatSearchResults), so:
- *  - every page sees the same favorites, and
- *  - the favorites are NOT lost when the screen rotates.
- */
+import android.content.Context
+import android.content.SharedPreferences
+
 object FavoriteSeats {
 
-    private val savedKeys = mutableSetOf<String>()
+    private const val PREFS_NAME = "favorite_seats"
+    private const val KEY_SAVED = "saved_keys"
+
+    private val savedKeys = linkedSetOf<String>()   // keeps the order seats were added
+    private var prefs: SharedPreferences? = null
+
+    fun init(context: Context) {
+        if (prefs != null) return
+        val p = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs = p
+        val stored = p.getString(KEY_SAVED, "") ?: ""
+        stored.split(",").filter { it.isNotBlank() }.forEach { savedKeys.add(it) }
+    }
+
+    private fun save() {
+        prefs?.edit()?.putString(KEY_SAVED, savedKeys.joinToString(","))?.apply()
+    }
 
     private fun key(floorId: String, seatId: String) = "$floorId-$seatId"
 
-    /** True if the user asked to be notified about this seat. */
     fun isFavorite(floorId: String, seatId: String): Boolean =
         key(floorId, seatId) in savedKeys
 
-    /**
-     * Saves the seat if it isn't saved yet, or removes it if it is.
-     * Returns true if the seat is now saved, false if it was removed.
-     */
     fun toggle(floorId: String, seatId: String): Boolean {
         val k = key(floorId, seatId)
-        return if (savedKeys.remove(k)) {
+        val nowSaved = if (savedKeys.remove(k)) {
             false
         } else {
             savedKeys.add(k)
             true
+        }
+        save()
+        return nowSaved
+    }
+
+    fun remove(floorId: String, seatId: String) {
+        if (savedKeys.remove(key(floorId, seatId))) save()
+    }
+
+    fun clear() {
+        savedKeys.clear()
+        save()
+    }
+
+    fun all(): List<Pair<Floor, Seat>> {
+        val floors = GlobalSeatMap.buildings.flatMap { it.floors }
+        return savedKeys.mapNotNull { k ->
+            floors.firstNotNullOfOrNull { floor ->
+                floor.seats.find { seat -> key(floor.id, seat.id) == k }?.let { seat -> floor to seat }
+            }
         }
     }
 }

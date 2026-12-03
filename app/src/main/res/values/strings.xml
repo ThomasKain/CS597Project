@@ -29,4 +29,8 @@
     <string name="floor_1">Floor 1</string>
     <string name="floor_2">Floor 2</string>
     <string name="_25_full">25% full</string>
+    <string name="my_favorite_seats">★ My Favorite Seats</string>
+    <string name="no_favorite_seats_yet">No favorite seats yet.\n\nGo to Browse Buildings and Seats, tap a seat on the map, then tap \"☆ Favorite This Seat\".</string>
+    <string name="clear_all">Clear All</string>
+    <string name="remove">Remove</string>
 </resources>
